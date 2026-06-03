@@ -71,8 +71,8 @@ export default function PickemHero() {
             "
           >
             Hacé tus predicciones
-            <br className="hidden sm:block" />
-            y dominá el Mundial.
+            <br className="sm:block" />
+              y dominá el Mundial.
           </h1>
 
           <p

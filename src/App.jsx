@@ -17,6 +17,7 @@ import PaymentFailure from "./pages/PaymentFailure";
 import PaymentPending from "./pages/PaymentPending";
 import Profile from "./pages/Profile";
 import Groups from "./components/Admin/Groups/Groups"
+import Rules from "./pages/Rules";
 
 import ProtectedRoute from "./routes/ProtectedRoute";
 
@@ -101,6 +102,11 @@ export default function App() {
         <Route
           path="/groups"
           element={<Groups />}
+        />
+
+        <Route
+          path="/rules"
+          element={<Rules />}
         />
 
         <Route

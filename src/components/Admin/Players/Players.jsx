@@ -37,10 +37,58 @@ export default function Players() {
 
     async function fetchPlayers() {
         try {
+
+            const cached =
+                localStorage.getItem(
+                    "admin-players"
+                );
+
+            if (cached) {
+
+                const parsed =
+                    JSON.parse(cached);
+
+                const now =
+                    Date.now();
+
+                const ONE_DAY =
+                    24 *
+                    60 *
+                    60 *
+                    1000;
+
+                const diff =
+                    now -
+                    parsed.timestamp;
+
+                if (diff < ONE_DAY) {
+
+                    setPlayers(
+                        parsed.data
+                    );
+
+                    setLoading(false);
+
+                    return;
+                }
+            }
+
             const { data } =
                 await api.get("/players");
 
             setPlayers(data);
+
+            const cache = {
+                data,
+                timestamp:
+                    Date.now(),
+            };
+
+            localStorage.setItem(
+                "admin-players",
+                JSON.stringify(cache)
+            );
+
         } catch (error) {
             console.error(error);
         } finally {

@@ -16,14 +16,14 @@ export default function GroupTable({ name, teams }) {
             <tr>
               <th className="p-3">#</th>
               <th className="p-3">Equipo</th>
+              <th className="p-3">Pts</th>              
               <th className="p-3">PJ</th>
               <th className="p-3">G</th>
               <th className="p-3">E</th>
               <th className="p-3">P</th>
+              <th className="p-3">DG</th>
               <th className="p-3">GF</th>
               <th className="p-3">GC</th>
-              <th className="p-3">DG</th>
-              <th className="p-3">Pts</th>
               <th className="p-3">🟨</th>
               <th className="p-3">🟥</th>
             </tr>
@@ -46,17 +46,17 @@ export default function GroupTable({ name, teams }) {
                   />
                   <span>{t.slug || t.nombre}</span>
                 </td>
-
+                
+                <td className="font-bold text-cyan-300 p-3">
+                  {t.points}
+                </td>
                 <td className="p-3">{t.matchesPlayed}</td>
                 <td className="p-3">{t.wins}</td>
                 <td className="p-3">{t.draws}</td>
                 <td className="p-3">{t.losses}</td>
+                <td className="p-3">{t.goalDiff}</td>
                 <td className="p-3">{t.goalsFor}</td>
                 <td className="p-3">{t.goalsAgainst}</td>
-                <td className="p-3">{t.goalDiff}</td>
-                <td className="font-bold text-cyan-300 p-3">
-                  {t.points}
-                </td>
                 <td className="p-3">{t.yellowCards}</td>
                 <td className="p-3">{t.redCards}</td>
               </tr>

@@ -227,6 +227,25 @@ export default function Navbar() {
                 >
                   Ligas
                 </Link>
+
+                <Link
+                  to="/RULES"
+                  className="
+                    px-3
+                    py-1
+                    text-base
+                    font-medium
+                    text-zinc-200
+                    rounded-2xl
+                    border border-transparent
+                    transition-all duration-200
+                    hover:border-white/10
+                    hover:bg-white/[0.03]
+                    hover:text-white
+                  "
+                >
+                  Reglas
+                </Link>
               </>
             )}
           </div>
@@ -441,6 +460,63 @@ export default function Navbar() {
               "
             >
               Leaderboard
+            </Link>
+
+            <Link
+              to="/groups"
+              onClick={() =>
+                setMobileOpen(false)
+              }
+              className="
+                rounded-2xl
+                bg-white/5
+                border
+                border-white/10
+                px-5
+                py-4
+                text-lg
+                font-semibold
+              "
+            >
+              Grupos
+            </Link>
+
+            <Link
+              to="/crystal-ball"
+              onClick={() =>
+                setMobileOpen(false)
+              }
+              className="
+                rounded-2xl
+                bg-white/5
+                border
+                border-white/10
+                px-5
+                py-4
+                text-lg
+                font-semibold
+              "
+            >
+              Bola de Cristal
+            </Link>
+
+            <Link
+              to="/rules"
+              onClick={() =>
+                setMobileOpen(false)
+              }
+              className="
+                rounded-2xl
+                bg-white/5
+                border
+                border-white/10
+                px-5
+                py-4
+                text-lg
+                font-semibold
+              "
+            >
+              Reglas
             </Link>
 
             {user && (

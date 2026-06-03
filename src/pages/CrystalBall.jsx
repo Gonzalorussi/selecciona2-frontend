@@ -68,11 +68,32 @@ export default function CrystalBall() {
   }
 
   async function fetchPlayers() {
+
+    const cachedPlayers =
+      localStorage.getItem(
+        "players-options"
+      );
+
+    if (cachedPlayers) {
+
+      setPlayers(
+        JSON.parse(
+          cachedPlayers
+        )
+      );
+
+      return;
+    }
     try {
       const { data } =
         await api.get("/players");
 
       setPlayers(data);
+
+      localStorage.setItem(
+        "players-options",
+        JSON.stringify(data)
+      );
 
     } catch (error) {
       console.error(error);
@@ -177,7 +198,7 @@ export default function CrystalBall() {
         <CrystalBallCountdown />
       </div>
 
-      <div 
+      <div
         className="
           max-w-7xl
           mx-auto
@@ -190,9 +211,9 @@ export default function CrystalBall() {
           text-center
       ">
         <p className="text-red-300 text-sm font-semibold">
-          IMPORTANTE: Turquía, Uzbekistán y Jordania aún no han confirmado 
+          IMPORTANTE: Turquía, Uzbekistán y Jordania aún no han confirmado
           sus listas definitivas y por esa razón aún no encontrarás sus jugadores.
-          Dichos jugadores serán elegibles una vez que estas seleccionen presenten sus 
+          Dichos jugadores serán elegibles una vez que estas seleccionen presenten sus
           listas
         </p>
 
